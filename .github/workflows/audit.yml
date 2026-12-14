@@ -1,0 +1,25 @@
+# Scans dependencies for known security vulnerabilities.
+# Runs when dependencies change, and once a day to catch newly reported issues.
+name: Security audit
+
+on:
+  push:
+    paths:
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
+  schedule:
+    - cron: "0 0 * * *" # every day at 00:00 UTC
+
+jobs:
+  security_audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write # lets the action open an issue when it finds a vulnerability
+      checks: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          
