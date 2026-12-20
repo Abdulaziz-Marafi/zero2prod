@@ -28,5 +28,5 @@ fn spawn_app() -> String {
     let _ = tokio::spawn(server);
 
     // return app address to the caller
-    format!("http://127.0.0 .1:{}", port)
+    format!("http://127.0.0.1:{}", port)
 }
